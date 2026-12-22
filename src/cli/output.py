@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from rich.console import Console
 from rich.prompt import Confirm, Prompt
 from rich.text import Text
@@ -159,9 +161,11 @@ def handle_exports(
     export_json: bool,
     export_canvas: bool = False,
     export_html: bool = False,
+    export_bundle: bool = False,
+    agent_steps: list[Any] | None = None,
     language: Language,
 ) -> None:
-    if not export_pdf and not export_json and not export_canvas and not export_html:
+    if not export_pdf and not export_json and not export_canvas and not export_html and not export_bundle:
         return
 
     purge_expired(AppSettings().report_retention_days)
@@ -205,6 +209,28 @@ def handle_exports(
             console.print(f"\n[status.success]JSON generated:[/status.success] {json_path}")
         except Exception as exc:
             console.print(f"\n[status.error]JSON export failed:[/status.error] {exc}")
+
+    if export_bundle:
+        try:
+            from adapters.case_bundle import export_case_bundle
+
+            bundle = export_case_bundle(
+                person=person,
+                output_dir=reports_dir,
+                safe_name=safe_name,
+                steps=agent_steps,
+            )
+            console.print(
+                f"\n[status.success]Case bundle generated:[/status.success] {bundle['manifest_path']}"
+            )
+            review_count = bundle["summary"]["review_required"]
+            if review_count:
+                console.print(
+                    f"[status.warning]Attribution review queued:[/status.warning] "
+                    f"{review_count} candidate profile(s)"
+                )
+        except Exception as exc:
+            console.print(f"\n[status.error]Case bundle export failed:[/status.error] {exc}")
 
 
 def ask_trust_anchors(console: Console) -> list[str]:

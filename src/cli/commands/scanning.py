@@ -65,6 +65,7 @@ async def hunt_async(
     language: Language,
     breach_check: bool = False,
     trust_anchors: list[str] | None = None,
+    export_bundle: bool = False,
 ) -> None:
     if not usernames and not emails:
         raise typer.BadParameter("Provide at least one username or email to hunt.")
@@ -189,6 +190,7 @@ async def hunt_async(
         console=console,
         export_pdf=export_pdf,
         export_json=export_json,
+        export_bundle=export_bundle,
         language=language,
     )
 
@@ -209,6 +211,7 @@ async def scan_async(
     include_raw_in_json: bool,
     language: Language,
     trust_anchors: list[str] | None = None,
+    export_bundle: bool = False,
 ) -> None:
     output_format = auto_output_format(output_format)
     human = output_format == OutputFormat.table
@@ -262,6 +265,7 @@ async def scan_async(
         console=console,
         export_pdf=export_pdf,
         export_json=export_json,
+        export_bundle=export_bundle,
         language=language,
     )
 
@@ -282,6 +286,7 @@ async def scan_email_async(
     include_raw_in_json: bool,
     scan_localpart: bool,
     language: Language,
+    export_bundle: bool = False,
 ) -> None:
     output_format = auto_output_format(output_format)
     human = output_format == OutputFormat.table
@@ -320,6 +325,7 @@ async def scan_email_async(
         console=console,
         export_pdf=export_pdf,
         export_json=export_json,
+        export_bundle=export_bundle,
         language=language,
     )
 
@@ -426,6 +432,11 @@ def scan(
         "--export-json/--no-export-json",
         help="Export the aggregated entity (profiles + analysis) as JSON in reports/.",
     ),
+    export_bundle: bool = typer.Option(
+        False,
+        "--export-bundle/--no-export-bundle",
+        help="Export a case bundle: report JSON, evidence ledger, trace, and manifest in reports/.",
+    ),
     output_format: OutputFormat | None = typer.Option(
         None,
         "--format",
@@ -489,6 +500,7 @@ def scan(
             include_raw_in_json=json_raw,
             language=language,
             trust_anchors=trust_anchors,
+            export_bundle=export_bundle,
         )
     )
 
@@ -535,6 +547,11 @@ def scan_email(
         False,
         "--export-json/--no-export-json",
         help="Export the aggregated entity (profiles + analysis) as JSON in reports/.",
+    ),
+    export_bundle: bool = typer.Option(
+        False,
+        "--export-bundle/--no-export-bundle",
+        help="Export a case bundle: report JSON, evidence ledger, trace, and manifest in reports/.",
     ),
     export_pdf: bool = typer.Option(
         False,
@@ -598,6 +615,7 @@ def scan_email(
             include_raw_in_json=json_raw,
             scan_localpart=scan_localpart,
             language=language,
+            export_bundle=export_bundle,
         )
     )
 
@@ -687,6 +705,11 @@ def hunt(
         False,
         "--export-json/--no-export-json",
         help="Export the aggregated entity (profiles + analysis) as JSON in reports/.",
+    ),
+    export_bundle: bool = typer.Option(
+        False,
+        "--export-bundle/--no-export-bundle",
+        help="Export a case bundle: report JSON, evidence ledger, trace, and manifest in reports/.",
     ),
     export_pdf: bool = typer.Option(
         False,
@@ -792,6 +815,7 @@ def hunt(
             language=language,
             breach_check=breach_check,
             trust_anchors=trust_anchors,
+            export_bundle=export_bundle,
         )
     )
 

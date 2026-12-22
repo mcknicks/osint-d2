@@ -14,6 +14,7 @@ REPORTS_DIR = Path("reports")
 _CASE_MARKER = ".osint-d2-target"
 _ARTIFACT_ENDINGS = (
     ".pdf", ".html", ".json", ".canvas", "_graph.html", "_dossier.pdf", "_grafo.svg", "_grafo.png",
+    "_evidence.json", "_trace.jsonl", "_manifest.json",
 )
 
 

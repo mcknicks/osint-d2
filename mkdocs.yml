@@ -111,6 +111,7 @@ nav:
   - Architecture:
     - Overview: architecture/overview.md
     - Trust Anchor System: architecture/trust-anchors.md
+    - Case Bundles & Evidence Ledger: architecture/case-bundles.md
     - Public Benchmarks: architecture/benchmarks.md
   - Contributing:
     - Development Setup: contributing/development.md

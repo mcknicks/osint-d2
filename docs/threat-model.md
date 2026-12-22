@@ -28,7 +28,7 @@ The project is a local, single-user tool, so these are deliberate decisions. Rev
 |------|-------------------|----------------------|
 | The dashboard has no login | It binds to `127.0.0.1` by default | Other local users and processes can reach it, and can replace the saved AI key. Binding it to another interface exposes it to that network |
 | DNS rebinding can bypass the SSRF check | Each request is checked, and fixing this needs a custom transport | A hostile page could make the agent reach a service on the operator's local network and read its response |
-| There is no record of who investigated whom | A local tool has a single operator, and a log would be one more file of personal data | The operator must keep any record their legal basis requires |
+| There is no default chain of custody for every run | Case bundles are opt-in, and a local tool has a single operator; every additional log is one more file of personal data | `--export-bundle` records evidence and tool calls for that case, and `verify-bundle` checks exported files against the manifest. Hashes cover local exports, not remote sources, and anyone with write access to `reports/` can replace both files |
 | Prompt injection is reduced, not eliminated | No current technique removes it | A hostile page can still distort the report, so its findings need human review |
 | Reports are not encrypted by the tool | Disk encryption belongs to the operating system | Anyone who can read `reports/` can read the dossiers |
 

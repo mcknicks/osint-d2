@@ -15,6 +15,7 @@ Exit codes: `0` success, `1` failure, `2` invalid usage, `130` interrupted. Resu
 | `--language` | `-l` | Output language: `en`, `es`, `pt`, `ar`, `ru` |
 | `--export-json` | | Export results as JSON to `reports/` |
 | `--export-pdf` | | Export an editorial PDF dossier to `reports/` |
+| `--export-bundle` / `--no-export-bundle` | | Export a case bundle (report JSON, evidence ledger, tool trace, and SHA-256 manifest) to `reports/` |
 | `--ai-provider` | | AI provider preset: `deepseek`, `anthropic`, `openai`, `groq`, `groq-70b`, `groq-fast`, `openrouter`, `huggingface`, `ollama` |
 | `--ai-key` | | AI API key for that provider (prefer `osint-d2 doctor setup-ai`, because arguments end up in shell history) |
 | `--ai-save` / `--no-ai-save` | | Save the provider and key to the user config. Off by default |
@@ -46,6 +47,7 @@ osint-d2 scan <target> [OPTIONS]
 | `--language`, `-l` | `en` | Output language |
 | `--export-pdf` / `--no-export-pdf` | `--no-export-pdf` | Export PDF dossier |
 | `--export-json` / `--no-export-json` | `--no-export-json` | Export JSON to `reports/` |
+| `--export-bundle` / `--no-export-bundle` | `--no-export-bundle` | Export case bundle: report JSON, evidence ledger, tool trace, and manifest |
 | `--trust` | — | Trust anchor (repeatable): `--trust github:johndoe` |
 
 ### Examples
@@ -83,6 +85,7 @@ osint-d2 scan-email <email> [OPTIONS]
 | `--language`, `-l` | `en` | Output language |
 | `--export-pdf` / `--no-export-pdf` | `--no-export-pdf` | Export PDF dossier |
 | `--export-json` / `--no-export-json` | `--no-export-json` | Export JSON to `reports/` |
+| `--export-bundle` / `--no-export-bundle` | `--no-export-bundle` | Export case bundle: report JSON, evidence ledger, tool trace, and manifest |
 
 ### Examples
 
@@ -120,6 +123,7 @@ osint-d2 hunt [OPTIONS]
 | `--language`, `-l` | | `en` | Output language |
 | `--export-json` / `--no-export-json` | | `--no-export-json` | Export JSON to `reports/` |
 | `--export-pdf` / `--no-export-pdf` | | `--no-export-pdf` | Export PDF dossier |
+| `--export-bundle` / `--no-export-bundle` | | `--no-export-bundle` | Export case bundle: report JSON, evidence ledger, tool trace, and manifest |
 | `--site-lists` / `--no-site-lists` | | `--no-site-lists` | Enable the data-driven site lists |
 | `--username-sites-path` | | — | Local JSON file of username sites |
 | `--email-sites-path` | | — | Local JSON file of email sites |
@@ -164,6 +168,7 @@ osint-d2 agent <objective> [OPTIONS]
 | `--language`, `-l` | `en` | Output language |
 | `--export-json` / `--no-export-json` | `--no-export-json` | Export JSON to `reports/` |
 | `--export-pdf` / `--no-export-pdf` | `--no-export-pdf` | Export PDF dossier |
+| `--export-bundle` / `--no-export-bundle` | `--no-export-bundle` | Export case bundle: report JSON, evidence ledger, tool trace, and manifest |
 | `--export-canvas` / `--no-export-canvas` | `--no-export-canvas` | Export Obsidian Canvas entity graph |
 | `--export-html-graph` / `--no-export-html-graph` | `--no-export-html-graph` | Export interactive HTML graph |
 
@@ -181,6 +186,9 @@ osint-d2 agent johndoe --max-steps 15 --export-pdf --export-json --language es
 
 # Agent with breach checking and trust anchors
 osint-d2 agent johndoe --breach-check --trust github:johndoe
+
+# Bundle report, evidence ledger, trace, and manifest for review
+osint-d2 agent johndoe --trust github:johndoe --export-bundle
 ```
 
 ---
@@ -208,6 +216,28 @@ osint-d2 analyze <input_path> [OPTIONS]
 
 ```bash
 osint-d2 analyze reports/johndoe.json --language es --ai-provider deepseek
+```
+
+---
+
+## `verify-bundle`
+
+Verify that the files listed in a case bundle manifest still match their recorded size and SHA-256 digest.
+
+```
+osint-d2 verify-bundle <manifest_path>
+```
+
+**`manifest_path`** is the `*_manifest.json` file written by `--export-bundle`.
+
+The command exits `0` when every listed file matches and `1` on a missing file, size mismatch, or hash mismatch. See [Case Bundles & Evidence Ledger](../architecture/case-bundles.md) for what the hashes cover.
+
+### Examples
+
+```bash
+# Export a bundle, then verify it
+osint-d2 scan johndoe --export-bundle
+osint-d2 verify-bundle reports/osint-d2/<case>/johndoe_manifest.json
 ```
 
 ---

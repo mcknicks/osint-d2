@@ -28,6 +28,7 @@ graph TB
         Phone["phone_scanner.py<br/>E.164 + carrier lookup"]
         Report["report_exporter.py<br/>PDF/HTML generation"]
         Graph["graph_exporter.py<br/>Entity graphs"]
+        Ledger["evidence_ledger.py + case_bundle.py<br/>Evidence ledger, trace, manifest"]
         Web["web_server.py<br/>FastAPI + WebSocket"]
         Rate["rate_limiter.py<br/>Per-domain throttle"]
     end
@@ -156,6 +157,12 @@ Generates editorial UNSEEN / ARCTIC dossiers with:
 - Full evidence appendix
 
 The CLI renders **Jinja2 HTML → WeasyPrint → PDF**, and saves the HTML if WeasyPrint fails. The dashboard renders the same HTML with **Playwright** (headless Chromium), adding the graph page.
+
+### Evidence Ledger and Case Bundles (`adapters/evidence_ledger.py`, `adapters/case_bundle.py`)
+
+The evidence ledger turns profiles into deterministic records with scan/attribution labels, source URLs, optional source timestamps, provenance details, and a snapshot digest. Unconfirmed observed profiles are queued for review.
+
+`export_case_bundle` writes the report, ledger, agent tool trace, and a SHA-256 manifest into one case folder. `osint-d2 verify-bundle` checks the exported files against that manifest. See [Case Bundles & Evidence Ledger](case-bundles.md) for schemas and limits.
 
 ### Avatar Analyzer (`adapters/avatar_analyzer.py`)
 

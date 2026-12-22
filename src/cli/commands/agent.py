@@ -101,6 +101,11 @@ def agent(
         "--export-html-graph/--no-export-html-graph",
         help="Export a standalone dark-themed interactive HTML graph.",
     ),
+    export_bundle: bool = typer.Option(
+        False,
+        "--export-bundle/--no-export-bundle",
+        help="Export a case bundle: report JSON, evidence ledger, tool-call trace, and integrity manifest.",
+    ),
     trust: list[str] | None = typer.Option(
         None,
         "--trust",
@@ -145,6 +150,7 @@ def agent(
             export_pdf=export_pdf,
             export_canvas=export_canvas,
             export_html=export_html_graph,
+            export_bundle=export_bundle,
             trust_anchors=trust_anchors,
         )
     )
@@ -161,6 +167,7 @@ async def agent_async(
     export_pdf: bool,
     export_canvas: bool = False,
     export_html: bool = False,
+    export_bundle: bool = False,
     trust_anchors: list[str],
 ) -> None:
     from adapters.evidence_presentation import present_profile_evidence
@@ -310,6 +317,8 @@ async def agent_async(
         export_json=export_json,
         export_canvas=export_canvas,
         export_html=export_html,
+        export_bundle=export_bundle,
+        agent_steps=result.steps,
         language=language,
     )
     if person.analysis is None:

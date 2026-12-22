@@ -105,6 +105,7 @@ Open-source intelligence toolkit
 | **Trust anchor filtering** | Declare accounts you have already verified (`--trust github:johndoe`). Profiles with contradicting metadata are discarded; remaining hits stay labeled as unconfirmed unless corroborated. |
 | **Identity correlation** | Perceptual avatar hashing (`dHash`) and character n-gram stylometry provide similarity signals, not proof of identity. |
 | **Reports & graphs** | Editorial PDF dossiers (WeasyPrint in CLI, Chromium in dashboard), HTML fallback, JSON, Obsidian Canvas, and multi-vector SVG/PNG graphs. |
+| **Case bundles** | `--export-bundle` on `scan`, `scan-email`, `hunt`, and `agent` writes the report, a per-profile evidence ledger with review queue, an agent tool trace, and a SHA-256 manifest. `osint-d2 verify-bundle` checks that files match the manifest. Hashes cover exported files and records, not remote page bytes. |
 | **Provider choice** | DeepSeek, Anthropic, OpenAI, Groq, OpenRouter, Hugging Face, or local inference via **Ollama**. |
 
 ## Usage
@@ -118,6 +119,9 @@ osint-d2 hunt -u johndoe,jdoe123 -e john@example.com --sherlock
 
 # Agent investigation with trust anchor and PDF export
 osint-d2 agent johndoe --trust github:johndoe --max-steps 10 --export-pdf
+
+# Case bundle with evidence ledger, tool trace, and manifest
+osint-d2 agent johndoe --trust github:johndoe --export-bundle
 
 # Clean JSON output for pipes (automatic when stdout is not a TTY)
 osint-d2 scan johndoe --format json | jq '.profiles[] | select(.exists)'

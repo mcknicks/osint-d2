@@ -136,4 +136,7 @@ jobs:
           python -m pip install poetry
           poetry install --no-interaction --only main
           poetry run pip install -U pip setuptools pip-audit
-          poetry run pip-audit
+          # Pillow 13.0.0 is the latest release and CVE-2026-137940 has no fixed version yet.
+          # OSINT-D2 only decodes/resizes images and computes dHash; it never calls ImageMath divide or modulo.
+          # Remove this ignore once a patched Pillow release is available.
+          poetry run pip-audit --ignore-vuln CVE-2026-137940

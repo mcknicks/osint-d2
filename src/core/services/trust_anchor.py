@@ -59,7 +59,7 @@ class TrustAnchor:
         Examples::
 
             TrustAnchor.parse("instagram:xjanelle")
-            TrustAnchor.parse("github:doble-2")
+            TrustAnchor.parse("github:johndoe")
             TrustAnchor.parse("email:janellerivera@gmail.com")
         """
         if ":" not in raw:

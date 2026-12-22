@@ -3,11 +3,11 @@
 {% block extrahead %}
   {% set doc_title = (page.title ~ " — OSINT-D2") if (page and page.title and page.title != config.site_name) else "OSINT-D2 — Discover the unseen." %}
   {% set doc_desc = (page.meta.description if (page and page.meta and page.meta.description) else config.site_description) %}
-  <meta name="author" content="Ángel Calderón (Doble-2)">
+  <meta name="author" content="mcknicks">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101820">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EFF6FA">
-  <link rel="author" href="https://angelcalderon.dev">
+  <link rel="author" href="https://github.com/mcknicks">
   <link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="{{ config.site_url.rstrip('/') }}/llms.txt">
   <meta property="og:title" content="{{ doc_title }}">
   <meta property="og:description" content="{{ doc_desc }}">
@@ -16,11 +16,11 @@
     <meta property="og:url" content="{{ page.canonical_url }}">
   {% endif %}
   <meta property="og:site_name" content="OSINT-D2">
-  <meta property="og:image" content="https://osint-d2.angelcalderon.dev/assets/social-preview.png">
+  <meta property="og:image" content="{{ config.site_url.rstrip('/') }}/assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ doc_title }}">
   <meta name="twitter:description" content="{{ doc_desc }}">
-  <meta name="twitter:image" content="https://osint-d2.angelcalderon.dev/assets/social-preview.png">
+  <meta name="twitter:image" content="{{ config.site_url.rstrip('/') }}/assets/social-preview.png">
   <link rel="stylesheet" href="{{ 'stylesheets/brand.css' | url }}?v=3.1.0">
   <link rel="stylesheet" href="{{ 'stylesheets/material-arctic.css' | url }}?v=3.1.0">
   <link rel="stylesheet" href="{{ 'stylesheets/extra.css' | url }}?v=3.1.0">
@@ -35,19 +35,17 @@
     {% endif %}
     "author": {
       "@type": "Person",
-      "@id": "https://angelcalderon.dev/#person",
-      "name": "Ángel Calderón",
-      "alternateName": ["Angel Calderon", "Doble-2"],
-      "url": "https://angelcalderon.dev",
+      "@id": "https://github.com/mcknicks",
+      "name": "mcknicks",
+      "url": "https://github.com/mcknicks",
       "sameAs": [
-        "https://angelcalderon.dev",
-        "https://github.com/Doble-2"
+        "https://github.com/mcknicks"
       ]
     },
     "isPartOf": {
       "@type": "WebSite",
       "name": "OSINT-D2 Documentation",
-      "url": "https://osint-d2.angelcalderon.dev/"
+      "url": "{{ config.site_url.rstrip('/') }}/"
     }
   }
   </script>

@@ -1,6 +1,6 @@
 # Public Benchmarks
 
-OSINT-D2 includes an evaluation harness ([`scripts/run_public_benchmark.py`](https://github.com/Doble-2/osint-d2/blob/main/scripts/run_public_benchmark.py)) that benchmarks the full **autonomous AI agent** (`AgentEngine`) across **50 well-known open-source maintainers** (`@rauchg`, `@torvalds`, `@gvanrossum`, `@dhh`, `@sindresorhus`, `@tiangolo`, `@karpathy`, `@kentcdodds`, `@feross`, `@bagder`, and 40 peers).
+OSINT-D2 includes an evaluation harness ([`scripts/run_public_benchmark.py`](https://github.com/mcknicks/osint-d2/blob/main/scripts/run_public_benchmark.py)) that benchmarks the full **autonomous AI agent** (`AgentEngine`) across **50 well-known open-source maintainers** (`@rauchg`, `@torvalds`, `@gvanrossum`, `@dhh`, `@sindresorhus`, `@tiangolo`, `@karpathy`, `@kentcdodds`, `@feross`, `@bagder`, and 40 peers).
 
 !!! note "Methodology & Ethical Scope"
     Each run investigates public handles with a single declared `github:<handle>` trust anchor, `max_steps=6`, and breach checks disabled. Results write only aggregate JSONL telemetry to `/tmp` — no personal dossiers, raw responses, or API keys are committed to the repository.

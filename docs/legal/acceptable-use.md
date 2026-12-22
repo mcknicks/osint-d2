@@ -37,4 +37,4 @@ Personality, ideology, and attack-surface sections are off by default. Enable th
 
 ## No warranty
 
-OSINT-D2 is provided under the [MIT License](https://github.com/Doble-2/osint-d2/blob/main/LICENSE), without warranty.
+OSINT-D2 is provided under the [MIT License](https://github.com/mcknicks/osint-d2/blob/main/LICENSE), without warranty.

@@ -3,7 +3,7 @@
 # Creates ./osint-d2 with the Compose file and a .env.
 set -eu
 
-BASE_URL="https://raw.githubusercontent.com/Doble-2/osint-d2/main"
+BASE_URL="https://raw.githubusercontent.com/mcknicks/osint-d2/main"
 DIR="${1:-osint-d2}"
 
 command -v docker >/dev/null 2>&1 || { echo "Docker is required: https://docs.docker.com/get-docker/" >&2; exit 1; }
@@ -26,7 +26,7 @@ if ! docker compose run --rm --no-deps -T --entrypoint python osint-d2 -c \
   'from tempfile import TemporaryFile; TemporaryFile(dir="/app/reports").close()'; then
   echo "Could not verify report storage. Check the Docker output above." >&2
   echo "If your Compose file mounts a host directory, check its permissions or switch to the named volume." >&2
-  echo "Storage instructions: https://osint-d2.angelcalderon.dev/guides/docker/#volumes" >&2
+  echo "Storage instructions: https://mcknicks.github.io/osint-d2/guides/docker/#volumes" >&2
   exit 1
 fi
 

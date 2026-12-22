@@ -3,7 +3,7 @@
 ## Quick Start
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/Doble-2/osint-d2/main/scripts/install-docker.sh
+curl -fsSLO https://raw.githubusercontent.com/mcknicks/osint-d2/main/scripts/install-docker.sh
 sh install-docker.sh
 ```
 
@@ -67,7 +67,7 @@ All OSINT-D2 configuration uses the `OSINT_D2_` prefix. Edit your `.env` file:
     docker run -p 127.0.0.1:8000:8000 \
       -e OSINT_D2_AI_PROVIDER=deepseek \
       -e OSINT_D2_AI_API_KEY=sk-xxx \
-      ghcr.io/doble-2/osint-d2
+      ghcr.io/mcknicks/osint-d2
     ```
 
 === "Docker Compose override"
@@ -154,8 +154,8 @@ The host directory must be writable by the mapped container user. Rootless Docke
 Pull the latest image from GitHub Container Registry:
 
 ```bash
-docker pull ghcr.io/doble-2/osint-d2:latest
-docker run --name osint-d2 -p 127.0.0.1:8000:8000 --env-file .env ghcr.io/doble-2/osint-d2
+docker pull ghcr.io/mcknicks/osint-d2:latest
+docker run --name osint-d2 -p 127.0.0.1:8000:8000 --env-file .env ghcr.io/mcknicks/osint-d2
 ```
 
 The image is built for `linux/amd64` and `linux/arm64` by GitHub Actions. It is for running on your own machine: the project does not operate a hosted version.

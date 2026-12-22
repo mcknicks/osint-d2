@@ -43,9 +43,9 @@ class TestTrustAnchorParse:
         assert a.is_email is True
 
     def test_github(self):
-        a = TrustAnchor.parse("github:doble-2")
+        a = TrustAnchor.parse("github:johndoe")
         assert a.network == "github"
-        assert a.username == "doble-2"
+        assert a.username == "johndoe"
 
     def test_case_insensitive_network(self):
         a = TrustAnchor.parse("INSTAGRAM:User")
@@ -56,9 +56,9 @@ class TestTrustAnchorParse:
             TrustAnchor.parse("justausername")
 
     def test_strips_whitespace(self):
-        a = TrustAnchor.parse("  github : doble-2  ")
+        a = TrustAnchor.parse("  github : johndoe  ")
         assert a.network == "github"
-        assert a.username == "doble-2"
+        assert a.username == "johndoe"
 
 
 # ---------------------------------------------------------------------------

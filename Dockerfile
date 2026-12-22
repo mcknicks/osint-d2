@@ -2,7 +2,7 @@
 #
 # Usage:
 #   docker compose up -d
-#   docker run -p 127.0.0.1:8000:8000 --env-file .env ghcr.io/doble-2/osint-d2
+#   docker run -p 127.0.0.1:8000:8000 --env-file .env ghcr.io/mcknicks/osint-d2
 
 # ── Build stage: Poetry stays here, out of the final image ──
 FROM python:3.12-slim AS builder

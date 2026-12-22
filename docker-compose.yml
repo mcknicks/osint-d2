@@ -4,7 +4,7 @@
 
 services:
   osint-d2:
-    image: ghcr.io/doble-2/osint-d2:latest
+    image: ghcr.io/mcknicks/osint-d2:latest
     # To build locally instead of pulling pre-built image, uncomment below:
     # build: .
     container_name: osint-d2

@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://osint-d2.angelcalderon.dev/sitemap.xml
+Sitemap: https://mcknicks.github.io/osint-d2/sitemap.xml

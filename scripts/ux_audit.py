@@ -12,6 +12,7 @@ Salida: informe con números reales, no opiniones.
 """
 import asyncio
 import json
+from pathlib import Path
 from playwright.async_api import async_playwright
 
 URL = "http://127.0.0.1:8000/"
@@ -187,7 +188,9 @@ async def main():
         for f in d["tiny_fonts"][:8]:
             print(f"      {f['size']}px  '{f['text']}'")
 
-    with open("/Users/doble/Developer/personal/osint-d2/reports/_ux_audit.json", "w") as fh:
+    out_path = Path(__file__).resolve().parents[1] / "reports" / "_ux_audit.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2, ensure_ascii=False)
     print("\n[Informe crudo: reports/_ux_audit.json]")
 

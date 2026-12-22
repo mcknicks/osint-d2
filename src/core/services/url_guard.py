@@ -6,7 +6,7 @@ Server-Side Request Forgery when the LLM is influenced by
 attacker-controlled profile data (e.g. a GitHub bio containing
 ``http://169.254.169.254/latest/meta-data/``).
 
-See: https://github.com/Doble-2/osint-d2/issues/25
+See the SSRF guard tests for regression coverage.
 """
 
 from __future__ import annotations

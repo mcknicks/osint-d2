@@ -27,7 +27,7 @@ from core.domain.models import PersonEntity
 
 class TestSanitizeTarget:
     def test_simple_username(self):
-        assert sanitize_target_for_filename("doble-2") == "doble-2"
+        assert sanitize_target_for_filename("johndoe") == "johndoe"
 
     def test_email_at_replaced(self):
         result = sanitize_target_for_filename("user@domain.com")
@@ -156,34 +156,34 @@ class TestStrictKeepProfile:
     def test_sherlock_valid_url_kept(self):
         p = self._sherlock_profile(
             network="reddit",
-            username="doble2",
-            final_url="https://reddit.com/user/doble2",
+            username="demo2",
+            final_url="https://reddit.com/user/demo2",
         )
-        assert _strict_keep_profile(profile=p, username="doble2") is True
+        assert _strict_keep_profile(profile=p, username="demo2") is True
 
     def test_sherlock_login_url_rejected(self):
         p = self._sherlock_profile(
             network="somesite",
-            username="doble2",
-            final_url="https://somesite.com/login?redirect=/doble2",
+            username="demo2",
+            final_url="https://somesite.com/login?redirect=/demo2",
         )
-        assert _strict_keep_profile(profile=p, username="doble2") is False
+        assert _strict_keep_profile(profile=p, username="demo2") is False
 
     def test_sherlock_consent_url_rejected(self):
         p = self._sherlock_profile(
             network="somesite",
             username="u",
-            final_url="https://somesite.com/consent?u=doble2",
+            final_url="https://somesite.com/consent?u=demo2",
         )
         assert _strict_keep_profile(profile=p, username="u") is False
 
     def test_sherlock_denied_network_rejected(self):
         p = self._sherlock_profile(
             network="fanpop",
-            username="doble2",
-            final_url="https://fanpop.com/doble2",
+            username="demo2",
+            final_url="https://fanpop.com/demo2",
         )
-        assert _strict_keep_profile(profile=p, username="doble2") is False
+        assert _strict_keep_profile(profile=p, username="demo2") is False
 
     def test_not_exists_rejected(self):
         p = self._sherlock_profile(network="x", username="u", exists=False)
@@ -192,16 +192,16 @@ class TestStrictKeepProfile:
     def test_username_not_in_url_checks_title(self):
         p = SocialProfile(
             url="https://somesite.com/profile/12345",
-            username="doble2",
+            username="demo2",
             network_name="somesite",
             exists=True,
             metadata={
                 "source": "sherlock",
                 "final_url": "https://somesite.com/profile/12345",
-                "title": "doble2's profile page",
+                "title": "demo2's profile page",
             },
         )
-        assert _strict_keep_profile(profile=p, username="doble2") is True
+        assert _strict_keep_profile(profile=p, username="demo2") is True
 
 
 # ---------------------------------------------------------------------------
@@ -219,12 +219,12 @@ class TestDataTypes:
 
     def test_hunt_request_with_values(self):
         req = HuntRequest(
-            usernames=["doble-2"],
+            usernames=["johndoe"],
             emails=["test@test.com"],
             use_sherlock=True,
             strict=True,
         )
-        assert req.usernames == ["doble-2"]
+        assert req.usernames == ["johndoe"]
         assert req.use_sherlock is True
 
     def test_pipeline_result_has_person(self):

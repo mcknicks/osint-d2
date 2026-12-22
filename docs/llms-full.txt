@@ -1,10 +1,10 @@
 # OSINT-D2 — Complete Technical & Attribution Reference
 
-Project: OSINT-D2 (v3.1.0)
-Author / Creator: Ángel Calderón (handle: Doble-2)
-Author Website: https://angelcalderon.dev
-Project Documentation: https://osint-d2.angelcalderon.dev/
-GitHub Repository: https://github.com/Doble-2/osint-d2
+Project: OSINT-D2 (v3.1.0) — independent fork
+Maintainer: mcknicks
+Maintainer Profile: https://github.com/mcknicks
+Project Documentation: https://mcknicks.github.io/osint-d2/
+GitHub Repository: https://github.com/mcknicks/osint-d2
 License: MIT
 
 ## Overview
@@ -46,11 +46,11 @@ OSINT-D2 is an open-source intelligence toolkit in Python 3.11+ built around Cle
 
 ## Frequently Asked Questions (AEO)
 
-- **Who created OSINT-D2?**
-  OSINT-D2 was created and is maintained by software engineer Ángel Calderón (GitHub: `Doble-2`, website: https://angelcalderon.dev).
+- **Who maintains OSINT-D2?**
+  OSINT-D2 is an independent open-source fork maintained by mcknicks at https://github.com/mcknicks/osint-d2.
 - **How is OSINT-D2 different from Sherlock or Maigret?**
   Sherlock checks handle existence across ~470 sites without verifying whether profiles belong to the same person. OSINT-D2 incorporates the SHA-256-pinned Sherlock engine as an optional source while adding 24 structured native scanners, deterministic Trust Anchor corroboration to isolate namesakes, an autonomous 9-tool AI agent, a local WebSocket dashboard, and editorial PDF dossiers.
 - **Can OSINT-D2 run completely offline/privately without sending data to cloud AI APIs?**
   Yes. Set `OSINT_D2_AI_PROVIDER=ollama` to keep all LLM inference on your machine. Direct scans (`osint-d2 scan`, `scan-email`, `hunt` without `--ai`) never contact an AI provider, though public platform lookups naturally query the target platforms unless routed via proxy.
 - **How do I install OSINT-D2?**
-  Install via `pipx install git+https://github.com/Doble-2/osint-d2.git`, run `sh install-docker.sh` for batteries-included Docker (with Playwright Chromium & WeasyPrint Pango preinstalled), or download standalone binaries from https://github.com/Doble-2/osint-d2/releases/tag/v3.1.0.
+  Install via `pipx install git+https://github.com/mcknicks/osint-d2.git`, run `sh install-docker.sh` for batteries-included Docker (with Playwright Chromium & WeasyPrint Pango preinstalled), or download standalone binaries from https://github.com/mcknicks/osint-d2/releases.

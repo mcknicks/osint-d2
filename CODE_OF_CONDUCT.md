@@ -43,7 +43,7 @@ an individual is officially representing the community in public spaces.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement via
-[GitHub Security Advisories](https://github.com/Doble-2/osint-d2/security/advisories).
+[GitHub Security Advisories](https://github.com/mcknicks/osint-d2/security/advisories).
 
 All complaints will be reviewed and investigated promptly and fairly.
 

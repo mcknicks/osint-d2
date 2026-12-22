@@ -10,7 +10,7 @@ Estado: dirección artística acordada; especificación de implementación propu
 
 OSINT-D2 es una herramienta de investigación de fuentes abiertas para analizar evidencias, relacionar información y documentar conclusiones verificables. La marca debe parecer un instrumento de investigación, no un producto de vigilancia ni una interfaz de ficción. Personalidad: científica, independiente, sobria, inquisitiva, precisa. Promesa: ayudar a comprender información dispersa, sin prometer una verdad automática.
 
-Unseen nace de la percepción Gestalt: tres círculos incompletos hacen perceptible un triángulo que no está dibujado. Los fragmentos son fuentes; los cortes representan información incompleta; la disposición es correlación; el vacío central es la interpretación. La metáfora no equivale a una prueba: una inferencia necesita corroboración. El color Arctic expresa claridad y observación sin recurrir al verde de terminal ni al vinotinto de la marca personal de Doble-2.
+Unseen nace de la percepción Gestalt: tres círculos incompletos hacen perceptible un triángulo que no está dibujado. Los fragmentos son fuentes; los cortes representan información incompleta; la disposición es correlación; el vacío central es la interpretación. La metáfora no equivale a una prueba: una inferencia necesita corroboración. El color Arctic expresa claridad y observación sin recurrir al verde de terminal ni al vinotinto de una marca personal.
 
 Nombre público: **OSINT-D2**. Binario, paquete, repositorio y comandos: `osint-d2` (conservar compatibilidad). Unseen es territorio creativo, no una nueva denominación ni una segunda marca. El eslogan se usa en landing, banners y lanzamiento, no en cada componente. Descriptor: Open-source intelligence toolkit. En español: Herramienta de inteligencia de fuentes abiertas.
 
@@ -181,10 +181,10 @@ El resultado no se acepta por «se ve mejor». Debe existir consistencia de logo
 
 ## Fuentes y alcance de verificación
 
-- Repositorio público y README: https://github.com/Doble-2/osint-d2 (consultado el 9/12/2026).
-- Configuración documental: https://github.com/Doble-2/osint-d2/blob/main/mkdocs.yml
-- Guía del dashboard: https://github.com/Doble-2/osint-d2/blob/main/docs/guides/web-dashboard.md
-- Estilos existentes: https://github.com/Doble-2/osint-d2/blob/main/docs/stylesheets/extra.css
-- Historial de releases y PDF: https://github.com/Doble-2/osint-d2/releases
+- Repositorio público y README: https://github.com/mcknicks/osint-d2 (consultado el 9/12/2026).
+- Configuración documental: https://github.com/mcknicks/osint-d2/blob/main/mkdocs.yml
+- Guía del dashboard: https://github.com/mcknicks/osint-d2/blob/main/docs/guides/web-dashboard.md
+- Estilos existentes: https://github.com/mcknicks/osint-d2/blob/main/docs/stylesheets/extra.css
+- Historial de releases y PDF: https://github.com/mcknicks/osint-d2/releases
 
 No se pudo inspeccionar en vivo el sitio desplegado ni recuperar todo el árbol de `src`; las estructuras de pantallas, adaptadores y rutas nuevas son especificaciones a verificar contra el checkout. No se han ejecutado pruebas del proyecto ni aplicado cambios al repositorio. Las decisiones de diseño y las proporciones son propuestas fundamentadas, no resultados de pruebas con usuarios. Los SVG son fuentes geométricas reales, no imágenes generadas; los wordmarks son provisionales hasta seleccionar y convertir la fuente final.

@@ -5,6 +5,16 @@ All notable changes to OSINT-D2 will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+- Evidence ledger, review queue, traceable case bundles (`--export-bundle`), and `verify-bundle` command
+
+### Changed
+- This fork is independently maintained at `mcknicks/osint-d2`; repository, documentation, container registry, and release links point to the fork
+- Removed the upstream PyPI publish workflow and custom-domain CNAME files; documentation deploys to GitHub Pages
+- Installer, Docker, release, and security links now use the fork's own repository and registry
+
 ## [3.1.0] — 2026-12-15
 
 ### Added

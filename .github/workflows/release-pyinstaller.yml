@@ -133,7 +133,7 @@ jobs:
             - **Dashboard PDFs and graph images:** Chromium
             - **CLI PDFs:** Pango. Without it, `--export-pdf` creates an HTML file
 
-            See the [installation guide](https://osint-d2.angelcalderon.dev/getting-started/installation/#standalone-binaries).
+            See the [installation guide](https://mcknicks.github.io/osint-d2/getting-started/installation/#standalone-binaries).
 
-            Verify the downloaded archive with `gh attestation verify FILE --repo Doble-2/osint-d2` before extracting it.
+            Verify the downloaded archive with `gh attestation verify FILE --repo mcknicks/osint-d2` before extracting it.
             The executables lack native OS signatures, so your system may still warn you or block them.

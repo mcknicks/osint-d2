@@ -58,4 +58,4 @@ Before running or sharing an investigation, keep in mind:
 
 See also the [threat model](../threat-model.md), [acceptable use policy](../legal/acceptable-use.md), [data flows](../legal/data-flows.md), and [impact assessment template](../legal/dpia-template.md).
 
-To report a vulnerability, see the [security policy](https://github.com/Doble-2/osint-d2/blob/main/SECURITY.md).
+To report a vulnerability, see the [security policy](https://github.com/mcknicks/osint-d2/blob/main/SECURITY.md).

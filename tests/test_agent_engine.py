@@ -228,9 +228,9 @@ class TestAgentResultConstruction:
 
     def test_target_extracted_from_objective(self):
         """Target is last word of objective."""
-        objective = "investigate doble-2"
+        objective = "investigate johndoe"
         target = objective.split()[-1]
-        assert target == "doble-2"
+        assert target == "johndoe"
 
     def test_empty_objective(self):
         objective = ""

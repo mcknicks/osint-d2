@@ -1,13 +1,13 @@
 [tool.poetry]
 name = "osint-d2"
 version = "3.1.0"
-description = "Modern OSINT platform for identity investigation: AI-powered agent, web dashboard, and PDF dossier generation."
-authors = ["Ángel Calderón (Doble-2)"]
+description = "Independent OSINT-D2 fork: AI-powered identity investigation agent, web dashboard, and PDF dossier generation."
+authors = ["mcknicks"]
 license = "MIT"
 readme = "README.md"
-repository = "https://github.com/Doble-2/osint-d2"
-homepage = "https://osint-d2.angelcalderon.dev"
-documentation = "https://osint-d2.angelcalderon.dev"
+repository = "https://github.com/mcknicks/osint-d2"
+homepage = "https://mcknicks.github.io/osint-d2/"
+documentation = "https://mcknicks.github.io/osint-d2/"
 keywords = ["osint", "intelligence", "cli", "identity", "recon"]
 classifiers = [
     "Development Status :: 4 - Beta",

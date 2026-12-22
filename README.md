@@ -9,15 +9,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Doble-2/osint-d2/actions/workflows/ci.yml"><img src="https://github.com/Doble-2/osint-d2/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/Doble-2/osint-d2/releases"><img src="https://img.shields.io/github/v/release/Doble-2/osint-d2?color=245B7A" alt="Latest release" /></a>
-  <a href="https://osint-d2.angelcalderon.dev"><img src="https://img.shields.io/badge/Docs-osint--d2.angelcalderon.dev-245B7A" alt="Documentation" /></a>
+  <a href="https://github.com/mcknicks/osint-d2/actions/workflows/ci.yml"><img src="https://github.com/mcknicks/osint-d2/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/mcknicks/osint-d2/releases"><img src="https://img.shields.io/github/v/release/mcknicks/osint-d2?color=245B7A" alt="Latest release" /></a>
+  <a href="https://mcknicks.github.io/osint-d2/"><img src="https://img.shields.io/badge/Docs-mcknicks.github.io%2Fosint--d2-245B7A" alt="Documentation" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-253745" alt="Python 3.11+" />
-  <a href="https://github.com/Doble-2/osint-d2/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-253745" alt="MIT license" /></a>
+  <a href="https://github.com/mcknicks/osint-d2/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-253745" alt="MIT license" /></a>
 </p>
 
+> [!NOTE]
+> This is an independent fork maintained at [mcknicks/osint-d2](https://github.com/mcknicks/osint-d2). It has no runtime or release dependency on the original OSINT-D2 repository, documentation domain, container registry, or package index.
+
 > [!IMPORTANT]
-> **Use OSINT-D2 only for lawful, authorized investigations.** Privacy law can apply even to public data, automated hits can be false positives, and AI features send identifiers and evidence to the configured model endpoint. Even with local **Ollama**, scans contact public sources. See [data flows](docs/legal/data-flows.md). Read [Security & Responsible Use](https://osint-d2.angelcalderon.dev/guides/security/) first.
+> **Use OSINT-D2 only for lawful, authorized investigations.** Privacy law can apply even to public data, automated hits can be false positives, and AI features send identifiers and evidence to the configured model endpoint. Even with local **Ollama**, scans contact public sources. See [data flows](docs/legal/data-flows.md). Read [Security & Responsible Use](https://mcknicks.github.io/osint-d2/guides/security/) first.
 
 OSINT-D2 is a command-line tool and local web dashboard for security researchers, journalists, and OSINT analysts. Provide a username, email address, or phone number, and it checks public sources, separates likely matches from namesakes, and generates structured reports in English, Spanish, Portuguese, Arabic, and Russian.
 
@@ -32,7 +35,7 @@ Try a fictional case with `osint-d2 serve` and **Explore a sample case**. The de
 Requires Python 3.11+ and [pipx](https://pipx.pypa.io/).
 
 ```bash
-pipx install git+https://github.com/Doble-2/osint-d2.git
+pipx install git+https://github.com/mcknicks/osint-d2.git
 osint-d2 scan johndoe
 ```
 
@@ -41,7 +44,7 @@ Run `osint-d2 doctor run` to check optional dependencies (Pango for CLI PDFs, Ch
 ### Docker
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/Doble-2/osint-d2/main/scripts/install-docker.sh
+curl -fsSLO https://raw.githubusercontent.com/mcknicks/osint-d2/main/scripts/install-docker.sh
 sh install-docker.sh
 ```
 
@@ -54,7 +57,7 @@ docker compose exec osint-d2 osint-d2 scan johndoe
 ### Poetry (development)
 
 ```bash
-git clone https://github.com/Doble-2/osint-d2.git && cd osint-d2
+git clone https://github.com/mcknicks/osint-d2.git && cd osint-d2
 poetry install
 poetry run playwright install chromium
 cp .env.example .env     # Configure your AI provider
@@ -64,7 +67,7 @@ poetry run osint-d2 serve
 
 ### Prebuilt binaries
 
-Download builds from [Releases](https://github.com/Doble-2/osint-d2/releases). Binaries are unsigned; see the [installation guide](https://osint-d2.angelcalderon.dev/getting-started/installation/#standalone-binaries) for OS security prompts and optional PDF dependencies.
+Download builds from [Releases](https://github.com/mcknicks/osint-d2/releases). Binaries are unsigned; see the [installation guide](https://mcknicks.github.io/osint-d2/getting-started/installation/#standalone-binaries) for OS security prompts and optional PDF dependencies.
 
 > [!WARNING]
 > **Local-only dashboard:** OSINT-D2 does not operate a hosted service. The web dashboard has no authentication by design and binds to `127.0.0.1` by default. Do not expose it to untrusted networks or the public internet.
@@ -127,7 +130,7 @@ osint-d2 agent johndoe --trust github:johndoe --export-bundle
 osint-d2 scan johndoe --format json | jq '.profiles[] | select(.exists)'
 ```
 
-See the [CLI reference](https://osint-d2.angelcalderon.dev/guides/cli-reference/) for all commands and flags.
+See the [CLI reference](https://mcknicks.github.io/osint-d2/guides/cli-reference/) for all commands and flags.
 
 ## Configuration
 
@@ -174,16 +177,16 @@ Sensitive inference sections (OCEAN personality, ideology, attack surface) are d
 
 ## Documentation & security
 
-- [Installation](https://osint-d2.angelcalderon.dev/getting-started/installation/) and [Quick Start](https://osint-d2.angelcalderon.dev/getting-started/quickstart/)
-- [Web Dashboard](https://osint-d2.angelcalderon.dev/guides/web-dashboard/) and [Agent Mode](https://osint-d2.angelcalderon.dev/guides/agent-mode/)
-- [Trust Anchors](https://osint-d2.angelcalderon.dev/architecture/trust-anchors/) and [Architecture](https://osint-d2.angelcalderon.dev/architecture/overview/)
-- [REST & WebSocket API](https://osint-d2.angelcalderon.dev/api/endpoints/)
-- [Security & Responsible Use](https://osint-d2.angelcalderon.dev/guides/security/) and [SECURITY.md](SECURITY.md)
-- [LLM & Crawler Index (`llms.txt`)](https://osint-d2.angelcalderon.dev/llms.txt)
+- [Installation](https://mcknicks.github.io/osint-d2/getting-started/installation/) and [Quick Start](https://mcknicks.github.io/osint-d2/getting-started/quickstart/)
+- [Web Dashboard](https://mcknicks.github.io/osint-d2/guides/web-dashboard/) and [Agent Mode](https://mcknicks.github.io/osint-d2/guides/agent-mode/)
+- [Trust Anchors](https://mcknicks.github.io/osint-d2/architecture/trust-anchors/) and [Architecture](https://mcknicks.github.io/osint-d2/architecture/overview/)
+- [REST & WebSocket API](https://mcknicks.github.io/osint-d2/api/endpoints/)
+- [Security & Responsible Use](https://mcknicks.github.io/osint-d2/guides/security/) and [SECURITY.md](SECURITY.md)
+- [LLM & Crawler Index (`llms.txt`)](https://mcknicks.github.io/osint-d2/llms.txt)
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [scanner contribution guide](https://osint-d2.angelcalderon.dev/contributing/adding-scanners/).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [scanner contribution guide](https://mcknicks.github.io/osint-d2/contributing/adding-scanners/).
 
 ```bash
 poetry install
@@ -193,4 +196,4 @@ poetry run ruff check .
 
 ## Author & License
 
-Created and maintained by **[Ángel Calderón (Doble-2)](https://angelcalderon.dev)** · [MIT](LICENSE)
+Independently maintained by **[mcknicks](https://github.com/mcknicks)** · [MIT](LICENSE)

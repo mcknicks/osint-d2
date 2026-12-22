@@ -7,7 +7,7 @@ Thanks for your interest in contributing! Here's how to get started.
 Use Python 3.11 or later and Poetry. Install the [native PDF libraries](docs/getting-started/installation.md#system-dependencies) before running the full suite. On macOS, set the Homebrew library path in the shell running the tests.
 
 ```bash
-git clone https://github.com/Doble-2/osint-d2.git
+git clone https://github.com/mcknicks/osint-d2.git
 cd osint-d2
 poetry install
 poetry run osint-d2 doctor install-browser
@@ -64,7 +64,7 @@ src/
 4. Add a test in `tests/`
 5. Update docs if the scanner adds a new capability
 
-See the [Adding Scanners guide](https://osint-d2.angelcalderon.dev/contributing/adding-scanners/) for a detailed walkthrough.
+See the [Adding Scanners guide](https://mcknicks.github.io/osint-d2/contributing/adding-scanners/) for a detailed walkthrough.
 
 ## Adding Translations
 
@@ -77,20 +77,12 @@ Translation files live in `src/adapters/templates/i18n/`. To add a new language:
 
 ## Reporting Bugs
 
-Open an issue using the [Bug Report template](https://github.com/Doble-2/osint-d2/issues/new?template=bug_report.yml) with:
+Open an issue using the [Bug Report template](https://github.com/mcknicks/osint-d2/issues/new?template=bug_report.yml) with:
 - Steps to reproduce
 - Expected vs actual behavior
 - Python version and OS
 - Installation method (Docker / Poetry / pip)
 
-## Publishing to PyPI
+## Releases
 
-`.github/workflows/publish-pypi.yml` publishes every `vX.Y.Z` tag, using trusted publishing, so no password is stored. It stops if the tag doesn't match the version in `pyproject.toml`.
-
-One-time setup:
-
-1. Create an account on [PyPI](https://pypi.org/account/register/).
-2. In [your publishing settings](https://pypi.org/manage/account/publishing/), add a pending publisher: project `osint-d2`, owner `Doble-2`, repository `osint-d2`, workflow `publish-pypi.yml`, environment `pypi`.
-3. In the GitHub repository, go to **Settings > Environments** and create an environment named `pypi`. Add yourself as a required reviewer, because a published version can't be replaced.
-
-After the first release, replace the `pipx install git+...` commands in the docs with `pipx install osint-d2`.
+This independent fork is distributed from GitHub: install with `pipx install git+https://github.com/mcknicks/osint-d2.git`, download artifacts from GitHub Releases, or use the Docker image published to GHCR by the repository workflows. No PyPI publishing workflow is configured for this fork.

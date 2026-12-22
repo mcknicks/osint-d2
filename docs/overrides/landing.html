@@ -11,13 +11,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% set page_title = tr("OSINT-D2 — Discover the unseen", "OSINT-D2 — Descubre lo que no es evidente") %}
-  {% set page_desc = tr("Explore public evidence and preview OSINT-D2 reports before installing the open-source toolkit by Ángel Calderón (Doble-2).", "Explora evidencias públicas y consulta informes de OSINT-D2 antes de instalar esta herramienta open source creada por Ángel Calderón (Doble-2).") %}
+  {% set page_desc = tr("Explore public evidence and preview OSINT-D2 reports before installing the independent open-source fork maintained by mcknicks.", "Explora evidencias públicas y consulta informes de OSINT-D2 antes de instalar este fork open source independiente mantenido por mcknicks.") %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_desc }}">
-  <meta name="author" content="Ángel Calderón (Doble-2)">
+  <meta name="author" content="mcknicks">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#101820">
-  <link rel="author" href="https://angelcalderon.dev">
+  <link rel="author" href="https://github.com/mcknicks">
   <link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="{{ config.site_url.rstrip('/') }}/llms.txt">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page_desc }}">
@@ -43,23 +43,21 @@
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://angelcalderon.dev/#person",
-        "name": "Ángel Calderón",
-        "alternateName": ["Angel Calderon", "Doble-2"],
-        "url": "https://angelcalderon.dev",
+        "@id": "https://github.com/mcknicks",
+        "name": "mcknicks",
+        "url": "https://github.com/mcknicks",
         "sameAs": [
-          "https://angelcalderon.dev",
-          "https://github.com/Doble-2"
+          "https://github.com/mcknicks"
         ]
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://osint-d2.angelcalderon.dev/#software",
+        "@id": "https://mcknicks.github.io/osint-d2/#software",
         "name": "OSINT-D2",
         "alternateName": "osint-d2",
         "description": {{ page_desc | tojson }},
-        "url": "https://osint-d2.angelcalderon.dev/",
-        "downloadUrl": "https://github.com/Doble-2/osint-d2/releases/tag/v3.1.0",
+        "url": "https://mcknicks.github.io/osint-d2/",
+        "downloadUrl": "https://github.com/mcknicks/osint-d2/releases",
         "softwareVersion": "3.1.0",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, macOS, Windows, Docker",
@@ -70,11 +68,11 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "author": { "@id": "https://angelcalderon.dev/#person" },
-        "creator": { "@id": "https://angelcalderon.dev/#person" },
+        "author": { "@id": "https://github.com/mcknicks" },
+        "creator": { "@id": "https://github.com/mcknicks" },
         "sameAs": [
-          "https://github.com/Doble-2/osint-d2",
-          "https://osint-d2.angelcalderon.dev/"
+          "https://github.com/mcknicks/osint-d2",
+          "https://mcknicks.github.io/osint-d2/"
         ],
         "featureList": [
           "24 native open-API username scanners plus optional SHA-256-pinned Sherlock manifest",
@@ -90,10 +88,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": {{ tr("Who created OSINT-D2?", "¿Quién creó OSINT-D2?") | tojson }},
+            "name": {{ tr("Who maintains OSINT-D2?", "¿Quién mantiene OSINT-D2?") | tojson }},
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": {{ tr("OSINT-D2 was created and is maintained by software engineer Ángel Calderón (Doble-2, https://angelcalderon.dev).", "OSINT-D2 fue creado y mantenido por el ingeniero de software Ángel Calderón (Doble-2, https://angelcalderon.dev).") | tojson }}
+              "text": {{ tr("OSINT-D2 is an independent open-source fork maintained by mcknicks at https://github.com/mcknicks/osint-d2.", "OSINT-D2 es un fork open source independiente mantenido por mcknicks en https://github.com/mcknicks/osint-d2.") | tojson }}
             }
           },
           {
@@ -375,7 +373,7 @@
     <div class="setup">
       <div class="terminal" data-theme="dark">
         <div>{{ icon('terminal') }} pipx <button id="copy" data-done="{{ tr('Copied','Copiado') }}" data-error="{{ tr('Select and copy','Selecciona y copia') }}">{{ icon('copy') }}<span aria-live="polite">{{ tr('Copy','Copiar') }}</span></button></div>
-        <code>pipx install git+https://github.com/Doble-2/osint-d2.git</code>
+        <code>pipx install git+https://github.com/mcknicks/osint-d2.git</code>
       </div>
       <p>{{ tr('Requires Python 3.11+, Git and pipx.', 'Necesitas Python 3.11+, Git y pipx.') }} <a href="{{ root }}guides/docker/">{{ tr('Use Docker','Usar Docker') }} {{ icon('external') }}</a></p>
     </div>
@@ -400,14 +398,14 @@
     <div>
       <h3>{{ tr('Project','Proyecto') }}</h3>
       <a href="{{ repo }}">GitHub {{ icon('external') }}</a>
-      <a href="https://angelcalderon.dev" rel="author">Ángel Calderón {{ icon('external') }}</a>
+      <a href="https://github.com/mcknicks" rel="author">mcknicks {{ icon('external') }}</a>
       <a href="{{ root }}guides/security/">{{ tr('Responsible use','Uso responsable') }}</a>
       <a href="{{ root }}legal/data-flows/">{{ tr('Data flows','Flujo de datos') }}</a>
     </div>
   </div>
   <div class="foot-end">
     <a href="{{ repo }}/blob/main/LICENSE">{{ tr('Open source · MIT License','Código abierto · Licencia MIT') }}</a>
-    <a href="https://angelcalderon.dev" rel="author">{{ tr('By Ángel Calderón (Doble-2)','Por Ángel Calderón (Doble-2)') }}</a>
+    <a href="https://github.com/mcknicks" rel="author">{{ tr('By mcknicks','Por mcknicks') }}</a>
     <a href="#top">{{ tr('Back to top','Volver arriba') }} {{ icon('up') }}</a>
   </div>
 </footer>

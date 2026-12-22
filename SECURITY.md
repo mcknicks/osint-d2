@@ -11,7 +11,7 @@
 If you discover a security vulnerability in OSINT-D2, please report it responsibly:
 
 1. **Do NOT** open a public GitHub issue.
-2. Use [GitHub Security Advisories](https://github.com/Doble-2/osint-d2/security/advisories) to report privately.
+2. Use [GitHub Security Advisories](https://github.com/mcknicks/osint-d2/security/advisories) to report privately.
 3. You will receive a response within 48 hours.
 
 ## Security Considerations

@@ -40,4 +40,4 @@ The project is a local, single-user tool, so these are deliberate decisions. Rev
 
 ## Reporting a vulnerability
 
-See the [security policy](https://github.com/Doble-2/osint-d2/blob/main/SECURITY.md).
+See the [security policy](https://github.com/mcknicks/osint-d2/blob/main/SECURITY.md).

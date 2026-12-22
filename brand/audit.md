@@ -1,7 +1,7 @@
 # OSINT-D2 / UNSEEN + ARCTIC — Audit & Discovery Baseline
 
 Fecha: 2026-12-09  
-Rama / checkout: `/Users/doble/Developer/personal/osint-d2`
+Rama / checkout: `<repo>`
 
 ## 1. Inventario de arquitectura y matriz de superficies
 
@@ -24,7 +24,7 @@ Rama / checkout: `/Users/doble/Developer/personal/osint-d2`
   - **Nota sobre `tests/test_hardening.py` / `test_report_exporter.py`**: `pytest.importorskip("weasyprint")` solo captura `ImportError`, no `OSError` de carga dinámica de Pango/GObject. No modificamos el comportamiento de producción; verificaremos PDFs con Playwright Chromium (el renderer real del dashboard) y documentaremos el límite de Pango en macOS local.
 - **Ruff (`ruff check src tests`)**: `All checks passed!` (exit 0). Nota: directorios untracked previos (`brag-output*`, `osint-d2-*`) tienen errores de lint propios fuera de `src`/`tests`.
 - **MkDocs (`mkdocs build --strict` via `uvx`)**: compila en `0.45s` con exit 0 (nota informativa: `guides/reddit.md` no está en `nav`).
-- **Playwright Chromium**: disponible en `/Users/doble/Library/Caches/ms-playwright/chromium-1255/...`.
+- **Playwright Chromium**: disponible en `~/Library/Caches/ms-playwright/chromium-1255/...`.
 
 ## 3. Dependencias de PDF, Frontend y Fuentes
 

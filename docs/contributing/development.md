@@ -12,7 +12,7 @@ Complete guide for setting up an OSINT-D2 development environment.
 
 ```bash
 # Clone the repository
-git clone https://github.com/Doble-2/osint-d2.git
+git clone https://github.com/mcknicks/osint-d2.git
 cd osint-d2
 
 # Install all dependencies (including dev extras)

@@ -18,14 +18,14 @@ These are optional. Scans work without them:
     Install pipx and Git first. If `osint-d2` is not found after installation, run `pipx ensurepath` and reopen your terminal.
 
     ```bash
-    pipx install git+https://github.com/Doble-2/osint-d2.git
+    pipx install git+https://github.com/mcknicks/osint-d2.git
     osint-d2 scan johndoe
     ```
 
 === "Poetry (development)"
 
     ```bash
-    git clone https://github.com/Doble-2/osint-d2.git
+    git clone https://github.com/mcknicks/osint-d2.git
     cd osint-d2
     poetry install
     poetry run osint-d2 doctor install-browser
@@ -34,7 +34,7 @@ These are optional. Scans work without them:
 === "pip"
 
     ```bash
-    git clone https://github.com/Doble-2/osint-d2.git
+    git clone https://github.com/mcknicks/osint-d2.git
     cd osint-d2
     pip install -e .
     playwright install chromium
@@ -43,7 +43,7 @@ These are optional. Scans work without them:
 === "Docker"
 
     ```bash
-    curl -fsSLO https://raw.githubusercontent.com/Doble-2/osint-d2/main/scripts/install-docker.sh
+    curl -fsSLO https://raw.githubusercontent.com/mcknicks/osint-d2/main/scripts/install-docker.sh
     sh install-docker.sh
     ```
 
@@ -54,10 +54,10 @@ These are optional. Scans work without them:
 
 === "Standalone Binary"
 
-    Download a build from [GitHub Releases](https://github.com/Doble-2/osint-d2/releases), or build your own:
+    Download a build from [GitHub Releases](https://github.com/mcknicks/osint-d2/releases), or build your own:
 
     ```bash
-    git clone https://github.com/Doble-2/osint-d2.git
+    git clone https://github.com/mcknicks/osint-d2.git
     cd osint-d2
     poetry install
     poetry run pip install "pyinstaller>=6.6"
@@ -78,7 +78,7 @@ The binaries bundle the Python code, but not Chromium or Pango. Scans work right
 For releases with GitHub attestations, verify the downloaded archive before extraction. Replace `FILE` with the archive path.
 
 ```bash
-gh attestation verify FILE --repo Doble-2/osint-d2
+gh attestation verify FILE --repo mcknicks/osint-d2
 ```
 
 Check the repository, release tag and workflow in the output. If verification fails or an older release lacks an attestation, use pipx or build from reviewed source. Attestations establish archive provenance. The executables still lack native OS signatures and may trigger warnings.
@@ -120,14 +120,14 @@ Playwright and WeasyPrint require native libraries for headless browser renderin
     Follow the [WeasyPrint Windows instructions](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows) for PDF support, then:
 
     ```bash
-    git clone https://github.com/Doble-2/osint-d2.git
+    git clone https://github.com/mcknicks/osint-d2.git
     cd osint-d2
     pip install -e .
     playwright install chromium
     ```
 
-    !!! note "PyPI"
-        OSINT-D2 isn't on PyPI yet, so install from the repository.
+    !!! note "Install source"
+        This independent fork is installed from its GitHub repository; no PyPI package is published for it.
 
 ---
 
@@ -217,6 +217,6 @@ osint-d2 hunt -u johndoe --sherlock
 !!! tip "No `pip install sherlock-project` needed"
     Unlike earlier versions, OSINT-D2 v3.0 does not depend on the `sherlock-project` pip package. The manifest is fetched on demand and cached locally in `data/`.
 
-The Sherlock manifest is pinned to upstream commit `8d04b636979db6f0895c16e2526e7e21f0184526` with SHA-256 `3fdfc6694c5cd99798881215554b09e617c6d5284a6219fae309882566a9fb30`. Downloaded bytes and cached bytes are checked before use; an outdated or modified cache is downloaded again. A failed verification leaves the existing cache untouched.
+The Sherlock manifest is pinned to Sherlock repository commit `8d04b636979db6f0895c16e2526e7e21f0184526` with SHA-256 `3fdfc6694c5cd99798881215554b09e617c6d5284a6219fae309882566a9fb30`. Downloaded bytes and cached bytes are checked before use; an outdated or modified cache is downloaded again. A failed verification leaves the existing cache untouched.
 
-To update the manifest, select and review an upstream commit, download `sherlock_project/resources/data.json` from that commit, calculate its SHA-256 over the original bytes (for example, `shasum -a 256 data.json`), and update both constants in `src/core/resources_loader.py` and the values documented here. Run `pytest tests/test_resources_loader.py` afterwards.
+To update the manifest, select and review a Sherlock repository commit, download `sherlock_project/resources/data.json` from that commit, calculate its SHA-256 over the original bytes (for example, `shasum -a 256 data.json`), and update both constants in `src/core/resources_loader.py` and the values documented here. Run `pytest tests/test_resources_loader.py` afterwards.
